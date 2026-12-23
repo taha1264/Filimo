@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<link href="style/header.css" rel="stylesheet">
+	<link href="style/books.css" rel="stylesheet">
+	<link href="style/detail.css" rel="stylesheet">	
+	<link href="style/publisher.css" rel="stylesheet">		
+	<link href="style/writer.css" rel="stylesheet">	
+	<link href="style/bookItems.css" rel="stylesheet">
+	<link href="style/basket.css" rel="stylesheet">
+	
+    <link rel="icon" href="images/fav2.png">
+	
+	<script src="script/books.json">   </script>
+	<script src="script/writers.json">   </script>	
+	<script src="script/publishers.json">   </script>		
+	<script src="script/generate.js">   </script>	
+	<script src="script/search.js">   </script>		
+	
+</head>
+<body id="all" class="">
+
+<div id="header" class=""> 
+	<div class="top">
+		<div class="logo">   </div>	
+		<div class="search">
+			<input id="search" type="text" placeholder="جستجو در عنوان و نویسنده"> 
+			<div id="results" class="hide">	
+				<div>
+					<img src="images/books/02.jpg">
+					<span>  HAVOC </span>
+				</div>	
+				<div>
+					<img src="images/books/01.jpg">
+					<span>  زخم کاری </span>
+				</div>	
+				<div>
+					<img src="images/books/03.jpg">
+					<span>  Apokalypsa </span>
+				</div>				
+			</div>
+			
+			<div id="overlay" class="hide"> </div>
+
+		</div>	
+		<div class="sign">  ورود / ثبت نام </div>	
+		<div class="basket" onclick="basketMenu()"> 
+			
+			<div id="basMenu">
+				<h2 id="basHead">  3 عنوان در سبد </h2>
+				<ul id="miniBasket">
+					<li>
+						<img src="images/books/01.jpg">
+						<div class="info">
+							<h2>  شاپور خره ؟ </h2>
+							<span>  بله خره </span>
+						</div>
+						<div class="sum">
+							<span class="del">  حذف شاپور </span>
+							<span class="price">  25000 ریال </span>
+						</div>						
+						
+					</li>
+					
+				</ul>
+				<div id="basSum" class="sum">	
+					<span class="showBasket"> نمایش سبد و پرداخت</span>
+					<span class="totalPrice"> 60000 ریال </span>							
+				</div>				
+				
+			</div>
+
+
+		</div>	
+		<!-- <div class="dark" onclick="switchDark()">   </div>	 -->
+	</div>
+	<div class="bottom">
+		<div class="items home">  خانه </div>	
+		<div class="items ebook">  فیلم خانوادگی </div>	
+		<div class="items audio"> ویدیِو انگیزشی  </div>	
+		<div class="items mag">  اخبار  </div>	
+		<div class="items course"> آموزشی  </div>	
+		<div class="items plus"> اشتراک  </div>	
+		<div class="items gap">   </div>	
+		<div class="items app">  دانلود اپ </div>			
+		
+		
+	</div>	
+
+</div>
+
+
+<div id="navBar"> 
+	<div class="holder">
+		<span>خانه </span> 
+		>
+		<span onclick="showBooks()">فیلم ها </span>	
+	</div>
+
+</div>
+
+<div id="allBooks" class="">
+	<div class="side"> 
+
+		<div class=""> 
+			<h2>  قیمت   </h2>
+			
+			<output id="priFromOut"> 1000000 </output>
+			<input type="range" id="priFrom" min="0" max="1000000" step="10000" value="1000000">
+			
+		</div>	
+		<div class=""> 
+			
+			<input type="checkbox" id="exi">
+			<label for="exi"> موجودی ها </label>
+			
+		</div>
+		<div class=""> 
+			<input type="checkbox" id="offCheck">
+			<label for="offCheck"> تخفیفی ها </label>
+		</div>		
+		
+		<div class="multi"> 
+			<h2>  دسته بندی ها  </h2>
+			
+			<input type="checkbox" id="cat1" name="cat">
+			<label for="cat1"> کمدی😂 </label>	
+			
+			<input type="checkbox" id="cat2" name="cat">
+			<label for="cat2"> اکشن🩸</label>
+			
+			<input type="checkbox" id="cat3" name="cat">
+			<label for="cat3">کارتون🎈 </label>				
+			
+		</div>		
+	</div>
+	
+	<div class="main">  
+		<div class="tags">   </div>
+		<div class="set">
+			<div class="title">  فیلم ها </div>
+			<div class="sort">  <span id="selSort"> قیمت </span> 
+				<ul>
+					<li>
+						<input type="radio" id="dateSort" name="sor">
+						<label for="dateSort"> سال  </label>						
+					</li>
+					<li>
+						<input type="radio" id="priceSort" name="sor">
+						<label for="priceSort"> قیمت </label>										
+					</li>					
+					<li>
+						<input type="radio" id="offSort" name="sor">
+						<label for="offSort"> تخفیف </label>						
+					</li>
+					<li>
+						<input type="radio" id="exiSort" name="sor">
+						<label for="exiSort"> موجودی </label>										
+					</li>				
+				</ul>
+			</div>
+			<div class="view sel" onclick="changeView(1)">   </div>
+			<div class="view" onclick="changeView(2)">   </div>  
+		</div>
+		<div id="grid" class="view1">  
+		<div class="items" onclick="showBook(0)"> 
+				<img src="images/books/01.jpg">	
+				<span class="offLable"> 20% </span>	
+				<div class="info">
+					<h2> نام فیلم </h2>
+					<span class="writer"> جفر </span>
+					<span class="star">  </span>
+					<p class="describe"> خلاصه فیلم </p>	
+					<span class="price"> 25000 ریال <i> 20000 ریال</i> </span>				
+				</div>
+			</div>
+		<!-- 		<div class="items"> 
+				<img src="images/books/02.jpg">
+				<div class="info">
+					<h2> نام کتاب </h2>
+					<span class="writer"> جفر </span>
+					<span class="star">  </span>
+					<p class="describe"> خلاصه کتاب </p>	
+					<span class="price"> 25000 ریال <i> 20000 ریال</i> </span>					
+				</div>
+			</div>			
+			<div class="items"> 
+				<img src="images/books/03.jpg">
+				<div class="info">
+					<h2> نام کتاب </h2>
+					<span class="writer"> جفر </span>
+					<span class="star">  </span>
+					<p class="describe"> خلاصه کتاب </p>	
+					<span class="price"> 25000 ریال <i> 20000 ریال</i> </span>					
+				</div>
+			</div>			
+			
+			<div class="items"> 
+				<img src="images/books/04.jpg">
+				<div class="info">
+					<h2> نام کتاب </h2>
+					<span class="writer"> جفر </span>
+					<span class="star">  </span>
+					<p class="describe"> خلاصه کتاب </p>						
+					<span class="price"> 25000 ریال <i> 20000 ریال</i> </span>					
+				</div>
+			</div>			
+			-->
+		</div>		
+	</div>
+
+	
+	</div>
+<div id="detail" class="hide">
+
+
+	<div class="main"> 
+		<div class="top"> 
+			<img id="bookImg" src="images/books/01.jpg">
+			<div class="info">
+				<h2 id="bookName"> نام فیلم </h2>	
+				<p class="describe"> خلاصه فیلم </p>	
+				<span class="writer"> نویسنده : <span id="writerName"> جفر </span> </span>
+				<span class="publisher"> کارگردان : <span id="publisherName"> نشر ندومبه </span></span>
+			</div>
+		</div>
+		<div class="bottom">
+			<div class="head">  
+				<a href="#about">  درباره <i> نام فیلم </i> </a>
+				<a href="#myScore">  نقد و امتیاز </a>
+			</div>
+			<div class="body"> 
+				<p id="about">
+					مدار 38 درجه‌ی شمالی سرنوشت‌های زیادی را تغییر داده است. شاید عجیب به نظر برسد اما عبور از این خط جغرافیایی آرزوهای آدم‌های زیادی بوده است. آدم‌هایی که می‌خواستند کنار خانه و خانواده‌شان باشند، آدم‌هایی که روزی با امید به زندگی بهتر به کره شمالی پا گذاشتند و آدم‌هایی که خواسته‌اند از کره شمالی فرار کنند. مدار 38 درجه جایی است که پس از جنگ جهانی دوم به عنوان مرز دو کره تعیین شد و حکومتی کمونیستی در شمال و حکومتی امپریالیستی در جنوب تشکیل شد.
+				</p>
+				<div id="bookScores">  
+					<span> امتیاز کتاب :</span>
+					<ul>
+						<li> <i></i> <span> 5 ستاره </span> </li>
+						<li> <i></i> <span> 4 ستاره </span></li>						
+						<li> <i></i> <span> 3 ستاره </span></li>	
+						<li> <i></i> <span> 2 ستاره </span></li>						
+						<li> <i></i> <span> 1 ستاره </span></li>					
+					</ul>
+				</div>
+
+			</div>
+			
+		</div>
+	</div>
+	<div class="side"> 
+		<div class="buy"> 	
+			<div class="pre"> 20000 ریال <i> 20%</i></div>			
+			<div class="price" id="bookPrice"> 30000 ریال </div>	
+			<div class="star"> </div>			
+			<div id="addToBasBtn" class="add"> افزودن به سبد </div>
+			<div class="sample"> نمونه </div>	
+		</div>
+		<div class="bookmark"> 	
+			<span>  افزودن به :</span>		
+			<div class="myShelf sel"> قفسه های من </div>			
+			<div class="myRead"> دیده شده ها </div>
+		</div>		
+		
+	</div>	
+	<div class="fromWriter">  
+		<span>  از همین نویسنده : </span>
+		
+		<div class="miniSlider">
+			<div id="gal1" class="gal">
+				<div class="items"> 
+					<img src="images/books/03.jpg">
+					<div class="info">
+						<h2> نام فیلم </h2>
+						<span class="writer"> جفر </span>
+						<span class="star">  </span>
+						<p class="describe"> خلاصه فیلم </p>	
+						<span class="price"> 25000 ریال <i> 20000 ریال</i> </span>					
+					</div>
+				</div>			
+				<div class="items"> 
+					<img src="images/books/10.jpg">
+					<div class="info">
+						<h2> نام فیلم </h2>
+						<span class="writer"> جفر </span>
+						<span class="star">  </span>
+						<p class="describe"> خلاصه فیلم </p>	
+						<span class="price"> 25000 ریال <i> 20000 ریال</i> </span>					
+					</div>
+				</div>	
+				<div class="items"> 
+					<img src="images/books/03.jpg">
+					<div class="info">
+						<h2> نام فیلم </h2>
+						<span class="writer"> جفر </span>
+						<span class="star">  </span>
+						<p class="describe"> خلاصه فیلم </p>	
+						<span class="price"> 25000 ریال <i> 20000 ریال</i> </span>					
+					</div>
+				</div>			
+				<div class="items"> 
+					<img src="images/books/07.jpg">
+					<div class="info">
+						<h2> نام فیلم </h2>
+						<span class="writer"> جفر </span>
+						<span class="star">  </span>
+						<p class="describe"> خلاصه فیلم </p>	
+						<span class="price"> 25000 ریال <i> 20000 ریال</i> </span>					
+					</div>
+				</div>			
+											
+				<div class="items"> 
+					<img src="images/books/09.jpg">
+					<div class="info">
+						<h2> نام فیلم </h2>
+						<span class="writer"> جفر </span>
+						<span class="star">  </span>
+						<p class="describe"> خلاصه فیلم </p>	
+						<span class="price"> 25000 ریال <i> 20000 ریال</i> </span>					
+					</div>
+				</div>			
+														
+			
+			</div>
+		
+		</div>
+		
+	</div>	
+	<div class="fromPublisher">  
+		<span>  از همین کارگردان : </span>
+		
+		<div class="miniSlider">
+			<div id="gal2" class="gal">
+				<div class="items"> 
+					<img src="images/books/11.jpg">
+					<div class="info">
+						<h2> نام فیلم </h2>
+						<span class="writer"> جفر </span>
+						<span class="star">  </span>
+						<p class="describe"> خلاصه فیلم </p>	
+						<span class="price"> 25000 ریال <i> 20000 ریال</i> </span>					
+					</div>
+				</div>			
+				<div class="items"> 
+					<img src="images/books/02.jpg">
+					<div class="info">
+						<h2> نام فیلم </h2>
+						<span class="writer"> جفر </span>
+						<span class="star">  </span>
+						<p class="describe"> خلاصه فیلم </p>	
+						<span class="price"> 25000 ریال <i> 20000 ریال</i> </span>					
+					</div>
+				</div>	
+				<div class="items"> 
+					<img src="images/books/04.jpg">
+					<div class="info">
+						<h2> نام فیلم </h2>
+						<span class="writer"> جفر </span>
+						<span class="star">  </span>
+						<p class="describe"> خلاصه فیلم </p>	
+						<span class="price"> 25000 ریال <i> 20000 ریال</i> </span>					
+					</div>
+				</div>			
+				<div class="items"> 
+					<img src="images/books/08.jpg">
+					<div class="info">
+						<h2> نام فیلم </h2>
+						<span class="writer"> جفر </span>
+						<span class="star">  </span>
+						<p class="describe"> خلاصه فیلم </p>	
+						<span class="price"> 25000 ریال <i> 20000 ریال</i> </span>					
+					</div>
+				</div>			
+											
+				<div class="items"> 
+					<img src="images/books/06.jpg">
+					<div class="info">
+						<h2> نام فیلم </h2>
+						<span class="writer"> جفر </span>
+						<span class="star">  </span>
+						<p class="describe"> خلاصه فیلم </p>	
+						<span class="price"> 25000 ریال <i> 20000 ریال</i> </span>					
+					</div>
+				</div>			
+														
+			
+			</div>
+		
+		</div>
+		
+	</div>					
+	
+	
+
+
+</div>
+
+<div id="publisher" class="hide">
+	<div class="top"> 
+		<img id="pubImg" src="images/pub/05.png">
+		<div class="info">
+			<h2 id="pubName"> نام کارگردان </h2>	
+			<p class="describe"id="pubDes">یه ایرانی هستم از استان مازندران پایتختش یعنی ساری بزرگ زاده ی اونجا ام و بهش خیلی فتخار میکنم شهری با تاریخچه ی فراوان و شهری پیشرفته </p>	
+			<a href="https://jabeh.com/v/1nWWUf"> برای دیدن فیلم زخم کاری روش کلیک کنید❤️ </a>
+			<a href="https://www.aparat.com/v/tbt0c58"> برای دیدن فیلم HAVOC روش کلیک کنید❤️ </a>
+			<pre></pre>
+			<a href="https://ifilo.net/v/f6Jltii"> برای دیدن فیلم wall.3 روش کلیک کنید❤️ </a>
+			<a href="https://www.aparat.com/v/v243ea5"> برای دیدن فیلم minions & more1 روش کلیک کنید❤️ </a>
+			<pre></pre>
+			<a href="https://www.aparat.com/v/rmu90fa"> برای دیدن فیلم osiris روش کلیک کنید❤️ </a>
+			<a href="https://www.aparat.com/v/8Rl2v"> برای دیدن فیلم beymax روش کلیک کنید❤️ </a>
+			<pre></pre>
+			<a href="https://www.aparat.com/v/TvntP"> برای دیدن فیلم رهایم کن روش کلیک کنید❤️ </a>
+			<a href="https://www.aparat.com/v/3xVIa"> برای دیدن فیلم the menu روش کلیک کنید❤️ </a>
+			<pre></pre>
+			<a href="https://www.aparat.com/v/kxgcct8"> برای دیدن فیلم shereef روش کلیک کنید❤️ </a>
+			<a href="https://www.aparat.com/v/x593bcv"> برای دیدن فیلم Army or darkness روش کلیک کنید❤️ </a>
+			<pre></pre>
+			<a href="https://www.aparat.com/v/j73w2q1"> برای دیدن فیلم the last of us روش کلیک کنید❤️ </a>
+			<a href="https://www.aparat.com/v/p10j3o9"> برای دیدن فیلم ice storm روش کلیک کنید❤️ </a>
+			<pre></pre>
+			<a href="https://ifilo.net/v/sPdUJ6q"> برای دیدن فیلم alarum روش کلیک کنید❤️ </a>
+			<a href="https://www.aparat.com/v/b84765p"> برای دیدن فیلم the 100 روش کلیک کنید❤️ </a>
+			<pre></pre>
+			<a href="https://www.aparat.com/v/b28a049"> برای دیدن فیلم Apocalipsa روش کلیک کنید❤️ </a>
+			<a href="https://www.aparat.com/v/z568ym7"> برای دیدن فیلم freelance روش کلیک کنید❤️ </a>
+			<pre></pre>
+			<a href="https://www.namasha.com/v/xTNIZewp/%D9%82%DB%8C%D9%81_%D8%B1%D8%B6%D8%A7_%D8%B9%D8%B7%D8%A7%D8%B1%D8%A7%D9%86"> برای دیدن فیلم قیف روش کلیک کنید❤️ </a>
+			<a href="https://www.aparat.com/v/c97is5t"> برای دیدن فیلم مگه تموم عمر چند بهاره؟ روش کلیک کنید❤️ </a>
+			<pre></pre>
+			<a href="https://www.aparat.com/v/i6978pr"> برای دیدن فیلم چپ , راست روش کلیک کنید❤️ </a>
+			<a href="https://ifilo.net/v/m9gTIyr"> برای دیدن فیلم نیوکمپ روش کلیک کنید❤️ </a>
+			<pre></pre>
+			<a href="https://ifilo.net/v/dbQxNr7"> برای دیدن فیلم raya روش کلیک کنید❤️ </a>
+			<a href="https://www.aparat.com/v/v32d3f9"> برای دیدن فیلم تور قوز آباد روش کلیک کنید❤️ </a>
+			<pre></pre>
+			<a href="https://www.aparat.com/v/wB7Ja"> برای دیدن فیلم فسیل روش کلیک کنید❤️ </a>
+			<a href="https://ifilo.net/v/GIFs4Us"> برای دیدن فیلم turbo روش کلیک کنید❤️ </a>
+		</div>
+	</div>
+	<div class="fromPublisher">  
+					<span>  از همین کارگردان : </span>
+					
+					<div class="miniSlider">
+						<div id="gal4" class="gal">
+
+																	
+						
+						</div>
+					
+					</div>
+					
+				</div>					
+				
+	
+</div>
+<div id="writer" class="hide">
+	<div class="top"> 
+		<img src="images/icons/w1.png">
+		<div class="info">
+			<h2 id="wrName"> نام نویسنده </h2>	
+			<p class="describe" id="wrDes">فیلم های زیادی داستان هاشو نوشتم ولی این یچی دیگس حتما نگاهش کنین😊❤️</p>	
+		</div>
+	</div>
+	<div class="fromWriter">  
+					<span>  از همین نویسنده : </span>
+					
+					<div class="miniSlider">		
+						<div id="gal3" class="gal">				
+						
+						</div>			
+					</div>
+					
+				</div>					
+				
+	
+</div>
+<div id="basket" class="hide">
+ 	<div class="main"> 
+		<div class="top"> 
+			<h2 class="basCount">سبد خرید (<span id="basCount"> 3 عنوان </span>)</h2>
+		</div>
+		<div class="bottom">
+			<div class="basItems">
+				<img src="images/books/02.jpg">
+				<span>  راز جفر </span>
+				<span class="price">  28000 ریال </span>				
+				<span class="del">  حذف از سبد </span>				
+			</div>	
+			<div class="basItems">
+				<img src="images/books/05.jpg">
+				<span>  آس و پاس های جوبار </span>
+				<span class="price">  28000 ریال </span>				
+				<span class="del">  حذف از سبد </span>				
+			</div>				
+			<div class="basItems">
+				<img src="images/books/08.jpg">
+				<span>  برندگان </span>
+				<span class="price">  28000 ریال </span>				
+				<span class="del">  حذف از سبد </span>				
+			</div>				
+		</div>
+	</div>
+	<div class="side"> 
+		<div class="factor"> 	
+			<h2>  فاکتور  </h2>
+			<div class="total">  جمع کل  :       <span> 70000 ریال </span></div>					
+			<div class="pay"> پرداخت نهایی </div>
+		</div>		
+	</div>	
+	
+</div>
+
+<div id="footer">   </div>
+
+
+</div>
+
+<script>
+
+function changeView(i){
+	grid.className = "view" + i;
+}
+
+/*  dynamic generation  */
+
+fillWithBooks("grid",books);
+
+
+/*  ui  */
+
+	
+/*  search  */
+
+search.onkeyup = searchBooks;
+
+overlay.onclick = function(){
+	results.className = "hide";
+	overlay.className = "hide";	
+}	
+
+
+/*  scroll  */
+
+window.onscroll = function(){
+	if(window.pageYOffset > 100){
+		header.className = "scroll";
+	}
+	else{
+		header.className = "";
+	}
+}
+
+/*  navigation  */
+
+
+
+
+function showDetail(bookId){
+
+	allBooks.className = "hide";
+	publisher.className = "hide";	
+	writer.className = "hide";	
+	detail.className = "show";	
+	basket.className = "hide";	
+		
+	addToBasBtn.setAttribute("data-id",bookId);
+	
+	
+	let curBook = books.find(el => el.id == bookId);
+	
+	bookImg.src = "images/books/" + curBook.pic[0];
+	bookName.innerHTML = curBook.title;	
+	about.innerHTML = curBook.describe;		
+	
+	let wr = writers.find(el => el.id == curBook.writer);
+	let pub = publishers.find(el => el.id == curBook.publisher);	
+	
+	writerName.innerHTML = wr.fname;
+	publisherName.innerHTML = pub.fname;
+	
+	writerName.onclick = function(){
+		showWriter(wr.id);
+	}
+	publisherName.onclick = function(){
+		showPublisher(pub.id);
+	}	
+	
+	/*  from writer  */
+	
+	let writerBooks = books.filter(el => el.writer == wr.id);
+	fillWithBooks("gal1",writerBooks );
+	
+	/*  from publisher */
+	
+	let publisherBooks = books.filter(el => el.publisher == pub.id);
+	fillWithBooks("gal2", publisherBooks);	
+	
+}
+
+function showBooks(){
+
+	allBooks.className = "show";
+	publisher.className = "hide";	
+	writer.className = "hide";	
+	detail.className = "hide";	
+	basket.className = "hide";	
+}
+
+function showPublisher(pubId){
+
+	allBooks.className = "hide";
+	publisher.className = "show";	
+	writer.className = "hide";	
+	detail.className = "hide";	
+	basket.className = "hide";		
+}
+
+function showWriter(writerId){
+
+	allBooks.className = "hide";
+	publisher.className = "hide";	
+	writer.className = "show";	
+	detail.className = "hide";	
+	basket.className = "hide";		
+}
+
+function showBas(){
+
+	allBooks.className = "hide";	
+	writer.className = "hide";			
+	publisher.className = "hide";
+	detail.className = "hide";	
+	basket.className = "";	
+
+
+}
+
+/*  filter  */
+
+
+priFrom.oninput = function(){
+	priFromOut.innerHTML = this.value;
+	filterData();
+}
+
+offCheck.onclick = function(){
+	filterData();
+}
+exi.onclick = function(){
+	filterData();
+}
+cat1.onclick = function() {
+	filterData ();
+};
+cat2.onclick = function() {
+	filterData ();
+};
+cat3.onclick = function() {
+	filterData ();
+};
+dateSort.onclick = function() {
+	filterData ();
+};
+priceSort.onclick = function() {
+	filterData ();
+};
+exiSort.onclick = function() {
+	filterData ();
+};
+offSort.onclick = function() {
+	filterData ();
+};
+function filterData(){
+
+	// category filter
+	
+	allCat = true;	
+	catv1 = "";	
+	catv2 = "";	
+	catv3 = "";		
+	
+	if(cat1.checked){
+		catv1 = "کمدی";
+		allCat = false;			
+	}
+	else if(cat2.checked){
+		catv2 = "اکشن";
+		allCat = false;	
+	}
+	else if(cat3.checked){
+		catv3 = "کارتون";
+		allCat = false;	
+	}	
+	
+	let allOff = offCheck.checked ? false : true;
+
+	let allExi = exi.checked ? false : true;
+	
+	
+	let filtered = books.filter(el => el.price < priFrom.value 
+								&& (el.category == catv1 || el.category == catv2 || el.category == catv3 || allCat)
+								&& (el.off > 0 || allOff)
+								&& (el.stock > 0 || allExi));
+	
+	/*   sort  */
+	
+	if(priceSort.checked){
+		filtered = filtered.sort((a,b) => {return a.price - b.price});
+	}
+	else if(offSort.checked){
+		filtered = filtered.sort((a,b) => {return b.off - a.off});
+	}	
+	else if(exiSort.checked){
+		filtered = filtered.sort((a,b) => {return b.stock - a.stock});
+	}		
+	else if(dateSort.checked){
+		filtered = filtered.sort((a,b) => {return b.id - a.id});
+	}		
+	
+	fillWithBooks("grid", filtered);	
+	
+}
+
+/*  basket  */
+
+addToBasBtn.addEventListener("click",function(){
+	
+	let cid = this.getAttribute("data-id");
+
+	//alert(cid);
+
+	let curBook = books.find(el => el.id == cid);	
+	
+	let elId = cid;
+	let elPic = curBook.pic[0];	
+	let elName = curBook.title;	
+	let elWriter = curBook.writer;	
+	let elPrice = curBook.price;		
+	
+	let basDB =  JSON.parse(localStorage.getItem("basket"));
+	
+	if( !basDB ){
+		basDB = [];
+	}
+	
+	let basIndex = basDB.findIndex(entry => entry.elId = cid);
+	
+	if(basIndex != -1){
+		alert("در سبد موجود است");
+	}
+	else {
+		basDB.push({elId,elPic,elName,elWriter,elPrice});
+	}
+	
+	localStorage.setItem("basket", JSON.stringify(basDB));
+	
+})
+
+let basOpen = 0;
+
+function basketMenu(){
+
+	if(basOpen == 0){
+		basMenu.style.display = "block";
+		basOpen = 1;
+	}	
+	else{
+		basMenu.style.display = "none";
+		basOpen = 0;
+	}
+	
+	/*  get from basket  */
+	
+	let basDB =  JSON.parse(localStorage.getItem("basket"));
+	
+	basHead.innerHTML = basDB.length + " عنوان در سبد ";
+	
+	miniBasket.innerHTML = "";
+	
+	for(el of basDB){
+		
+		li = document.createElement("li");
+		im = document.createElement("img");	
+		im.src = "images/books/" + el.elPic;
+		
+		inf = document.createElement("div");		
+		inf.className = "info";
+		
+		h = document.createElement("h2");
+		h.innerHTML = el.elName;
+		
+		inf.appendChild(h);
+		li.appendChild(im);
+		li.appendChild(inf);
+		
+		miniBasket.appendChild(li);		
+	}
+}
+
+</script>
+
+</body>
+</html>

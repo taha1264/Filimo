@@ -1,0 +1,28 @@
+
+
+var books = [{id:1,title:"زخم کاری",writer:1,publisher:3,category:"اکشن",price:250000,star:2.5,stock:50,off:20,audio:false,addDate:13980202,pic:["01.jpg","01-1.jpg","01-2.jpg"],scores:[5,5,5,5,4,3,2,2,1],describe:"بازیگری من بهتر بود"},
+			{id:2,title:"Havoc",writer:2,publisher:4,category:"اکشن",price:150000,star:3.5,stock:20,off:0,audio:true,addDate:13990202,pic:["02.jpg","01-1.jpg","01-2.jpg"],scores:[5,5,4,4,4,4,4,3,3,2],describe:" بمرده"},
+			{id:3,title:"Wall.3",writer:3,publisher:3,category:"کارتون",price:350000,star:5,stock:0,off:30,audio:true,addDate:13970202,pic:["29.jpg","01-1.jpg","01-2.jpg"],scores:[5,5,4,4,3,3,3,3,3],describe:"احسنت خیلی خوبه"},
+			{id:4,title:"minions & more1",writer:1,publisher:1,category:"کارتون",price:500000,star:3,stock:20,off:0,audio:false,addDate:14000202,pic:["30.jpg","01-1.jpg","01-2.jpg"],scores:[5,5,5,3],describe:"احسنت خیلی خوبه"},
+			{id:5,title:"Osiris",writer:4,publisher:2,category:"اکشن",price:100000,star:2,stock:10,off:15,audio:false,addDate:13980502,pic:["05.jpg","01-1.jpg","01-2.jpg"],scores:[5,5,5,5,,3],describe:"خله جنگی بیه بترسیمه"},
+			{id:6,title:"baymax",writer:1,publisher:3,category:"کارتون",price:750000,star:2.5,stock:0,off:25,audio:false,addDate:13990702,pic:["31.jpg","01-1.jpg","01-2.jpg"],scores:[5,5,5,1],describe:"بهترین کارتون بچگیم"},
+			{id:7,title:"رهایم کن",writer:2,publisher:1,category:"اکشن",price:250000,star:2,stock:20,off:0,audio:true,addDate:13970202,pic:["07.jpg","01-1.jpg","01-2.jpg"],scores:[2,2,2,2,1],describe:"احسنت خیلی خوبه"},
+			{id:8,title:"the menu",writer:3,publisher:5,category:"اکشن",price:300000,star:4,stock:30,off:10,audio:false,addDate:13980202,pic:["08.jpg","01-1.jpg","01-2.jpg"],scores:[5,5,1],describe:"احسنت"},
+			{id:9,title:"Shereef",writer:1,publisher:3,category:"اکشن",price:200000,star:5,stock:0,off:50,audio:false,addDate:13980602,pic:["09.jpg","01-1.jpg","01-2.jpg"],scores:[5,5,5,3,2,2,1],describe:"و تیرکلا و ماچک پشت"},
+			{id:10,title:"Army orDarkness",writer:2,publisher:5,category:"اکشن",price:70000,star:1,stock:0,off:0,audio:true,addDate:13980902,pic:["10.jpg","01-1.jpg","01-2.jpg"],scores:[5,5,5,31],describe:"احسنت خیلی خوبه"},
+			{id:11,title:"The Last of us",writer:4,publisher:2,category:"اکشن",price:50000,star:2,stock:30,off:0,audio:false,addDate:13970502,pic:["11.jpg","01-1.jpg","01-2.jpg"],scores:[5,2,1],describe:"خانم الی , شما دنبال چی هستی ؟"},
+			{id:12,title:"ice storm",writer:3,publisher:2,category:"اکشن",price:250000,star:2.5,stock:20,off:0,audio:true,addDate:13920202,pic:["12.jpg","01-1.jpg","01-2.jpg"],scores:[5,5,2,1],describe:"همه جی آرومه و من چقد خوشبختم !"},
+			{id:13,title:"Alarum",writer:1,publisher:3,category:"اکشن",price:250000,star:2.5,stock:0,off:20,audio:false,addDate:13980202,pic:["13.jpg","01-1.jpg","01-2.jpg"],scores:[5,5,5,5,4,3,2,2,1],describe:"تفنگ بازیههه؟"},
+			{id:14,title:"The 100",writer:2,publisher:4,category:"اکشن",price:150000,star:3.5,stock:20,off:0,audio:true,addDate:13990202,pic:["14.jpg","01-1.jpg","01-2.jpg"],scores:[5,5,4,4,4,4,4,3,3,2],describe:"خیلی خوب بود"},
+			{id:15,title:"Apocalypse",writer:2,publisher:3,category:"اکشن",price:350000,star:5,stock:0,off:70,audio:true,addDate:13950202,pic:["15.jpg","01-1.jpg","01-2.jpg"],scores:[5,5,4,4,3,3,3,3,3],describe:"احسنت خیلی خوبه"},
+			{id:16,title:"Freelance",writer:1,publisher:1,category:"کمدی",price:500000,star:3,stock:20,off:0,audio:false,addDate:14000202,pic:["16.jpg","01-1.jpg","01-2.jpg"],scores:[5,5,5,3],describe:"احسنت خیلی خوبه"},
+			{id:17,title:"قیف",writer:4,publisher:2,category:"کمدی",price:800000,star:2,stock:10,off:15,audio:false,addDate:13980502,pic:["17.jpg","01-1.jpg","01-2.jpg"],scores:[5,5,5,5,,3],describe:"خندم اسنپ زد داره میاد.."},
+			{id:18,title:"مگه تموم عمر چند بهاره؟",writer:3,publisher:3,category:"کمدی",price:75000,star:2.5,stock:0,off:25,audio:false,addDate:14020902,pic:["18.jpg","01-1.jpg","01-2.jpg"],scores:[5,5,5,1],describe:"ضعیییففف ضعییف"},
+			{id:19,title:"چپ , راست",writer:2,publisher:1,category:"کمدی",price:25000,star:2,stock:20,off:0,audio:true,addDate:14000202,pic:["19.jpg","01-1.jpg","01-2.jpg"],scores:[2,2,2,2,1],describe:"احسنت خیلی خوبه"},
+			{id:20,title:"نیوکمپ",writer:3,publisher:5,category:"کمدی",price:350000,star:1,stock:30,off:10,audio:false,addDate:13980202,pic:["20.jpg","01-1.jpg","01-2.jpg"],scores:[5,5,1],describe:"احسنت"},
+			{id:21,title:"Raya",writer:1,publisher:3,category:"کارتون",price:270000,star:5,stock:0,off:50,audio:false,addDate:13980602,pic:["25.jpg","01-1.jpg","01-2.jpg"],scores:[5,5,5,3,2,2,1],describe:"بد نبود"},
+			{id:22,title:"تور قوز آباد",writer:2,publisher:5,category:"کمدی",price:270000,star:1,stock:0,off:0,audio:true,addDate:13980902,pic:["22.jpg","01-1.jpg","01-2.jpg"],scores:[5,5,5,31],describe:"احسنت خیلی خوبه"},
+			{id:23,title:"فسیل",writer:4,publisher:2,category:"کمدی",price:220000,star:3,stock:30,off:0,audio:false,addDate:13950502,pic:["23.jpg","01-1.jpg","01-2.jpg"],scores:[5,2,1],describe:"خیلی خوب بود"},
+			{id:24,title:"Turbo",writer:3,publisher:2,category:"کارون",price:250000,star:2.5,stock:20,off:0,audio:true,addDate:13960202,pic:["24.jpg","01-1.jpg","01-2.jpg"],scores:[5,5,2,1],describe:"بهترین کارتونننن"}
+			]
+					

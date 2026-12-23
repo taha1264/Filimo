@@ -1,0 +1,5 @@
+var writers = [{id:1,fname:"رضا عطاران",pic:"01.jpg",describe:"رضا عطاران هستمه ، ته حال چتیه"},
+				{id:2,fname:"باقری(خودم)",pic:"01.jpg",describe:"باقر نویسنده ماهر"},
+				{id:3,fname:"هیتلر",pic:"01.jpg",describe:"هیتلر صلح دوست مخصوصا یهودی ها"},
+				{id:4,fname:"حاج شعبان",pic:"01.jpg",describe:"شعبان مردی برای همه فصول"},
+				{id:5,fname:"امید جون",pic:"01.jpg",describe:"امیدم رفیقی ندارم"}]
